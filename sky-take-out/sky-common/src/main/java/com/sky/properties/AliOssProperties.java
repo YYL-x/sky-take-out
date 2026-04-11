@@ -5,7 +5,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 
 @Component
-@ConfigurationProperties(prefix = "sky.alioss")
+@ConfigurationProperties(prefix = "sky.alioss")//告诉springboot，这个类是一个配置类，用于获取application.yml中的属性
 @Data
 public class AliOssProperties {
 
