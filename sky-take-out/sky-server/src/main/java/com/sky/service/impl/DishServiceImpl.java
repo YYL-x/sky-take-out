@@ -91,19 +91,57 @@ public class DishServiceImpl implements DishService {
                 throw new DeletionNotAllowedException(MessageConstant.DISH_ON_SALE);
             }
 
-        //判断当前菜品是否能够删除----是否关联了套餐
+            //判断当前菜品是否能够删除----是否关联了套餐
             List<Long> setmealIds = setmealDishMapperMapper.getSetmealIdsByDishIds(ids);
-            if (setmealIds != null && setmealIds.size() > 0){
-        //当前菜品被套餐关联，不能删除
+            if (setmealIds != null && setmealIds.size() > 0) {
+                //当前菜品被套餐关联，不能删除
                 throw new DeletionNotAllowedException(MessageConstant.DISH_BE_RELATED_BY_SETMEAL);
             }
 
-        //删除菜品表中的菜品数据
+            //删除菜品表中的菜品数据
             for (Long l : ids) {
                 dishMapper.deleteById(id);
                 //删除菜品的口味数据
                 dishFlavorMapper.deleteByDishId(id);
-            }    
+            }
+        }
+    }
+
+    /**
+     * 根据id查询菜品和对应的口味数据
+     *
+     * @param id
+     * @return
+     */
+    public DishVO getByIdWithFlavor(Long id) {
+        //根据id查询菜品数据
+        Dish dish = dishMapper.getById(id);
+
+        //根据菜品id查询口味数据
+        List<DishFlavor> dishFlavors = dishFlavorMapper.getByDishId(id);
+        //组装数据并返回
+        DishVO dishVO = new DishVO();
+        BeanUtils.copyProperties(dish, dishVO);
+        dishVO.setFlavors(dishFlavors);
+        return dishVO;
+    }
+    /**
+     * 修改菜品和对应的口味数据
+     * @param dishDTO
+     */
+    public void updateWithFlavor(DishDTO dishDTO) {
+        Dish dish = new Dish();
+        BeanUtils.copyProperties(dishDTO, dish);
+        //修改菜品表 中的数据
+        dishMapper.update(dish);
+        //删除所有菜品口味数据
+        dishFlavorMapper.deleteByDishId(dishDTO.getId());
+        //添加当前提交过来的口味数据
+        List<DishFlavor> flavors = dishDTO.getFlavors();
+        if (flavors != null && flavors.size() > 0) {
+            flavors.forEach(dishFlavor -> dishFlavor.setDishId(dishDTO.getId()));//给菜品口味添加菜品id
+            // 向口味表插入n条数据
+            dishFlavorMapper.insertBatch(flavors);
         }
     }
 }
