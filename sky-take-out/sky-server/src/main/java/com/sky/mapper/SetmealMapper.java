@@ -56,4 +56,20 @@ public interface SetmealMapper {
 
     @Delete("delete from setmeal where id = #{setmealId}")
     void deleteById(Long setmealId);
+
+    /**
+     * 根据id查询套餐
+     * @param id
+     * @return
+     */
+    @Select("select * from setmeal where id = #{id}")
+    Setmeal getById(Long id);
+
+
+    /**
+     * 更新套餐表
+     * @param setmeal
+     */
+    @AutoFill(value=OperationType.UPDATE)
+    void update(Setmeal setmeal);
 }
