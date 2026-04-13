@@ -2,10 +2,13 @@ package com.sky.service.impl;
 
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
+import com.sky.constant.MessageConstant;
+import com.sky.constant.StatusConstant;
 import com.sky.dto.SetmealDTO;
 import com.sky.dto.SetmealPageQueryDTO;
 import com.sky.entity.Setmeal;
 import com.sky.entity.SetmealDish;
+import com.sky.exception.DeletionNotAllowedException;
 import com.sky.mapper.SetmealDishMapper;
 import com.sky.mapper.SetmealMapper;
 import com.sky.result.PageResult;
@@ -15,6 +18,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -56,16 +60,44 @@ public class SetmealServiceImpl implements SetmealService {
 
     /**
      * 套餐分页查询
+     *
      * @param setmealPageQueryDTO
      * @return
      */
     public PageResult pageQuery(SetmealPageQueryDTO setmealPageQueryDTO) {
-        int pageNum=setmealPageQueryDTO.getPage();//当前页码
-        int pageSize=setmealPageQueryDTO.getPageSize();//每页条数
+        int pageNum = setmealPageQueryDTO.getPage();//当前页码
+        int pageSize = setmealPageQueryDTO.getPageSize();//每页条数
 
-        PageHelper.startPage(pageNum,pageSize);//开启分页
-        Page<SetmealVO> page=setmealMapper.pageQuery(setmealPageQueryDTO);//查询分页数据
-        return new PageResult(page.getTotal(),page.getResult());//返回结果
+        PageHelper.startPage(pageNum, pageSize);//开启分页
+        Page<SetmealVO> page = setmealMapper.pageQuery(setmealPageQueryDTO);//查询分页数据
+        return new PageResult(page.getTotal(), page.getResult());//返回结果
 
+    }
+
+
+    /**
+     * 批量删除套餐
+     *
+     * @param ids
+     */
+    @Transactional//事务
+    public void deleteBatch(List<Long> ids) {
+        ids.forEach(id -> {
+            Setmeal setmeal = setmealMapper.getByid(id);
+            if (setmeal.getStatus() == StatusConstant.ENABLE) {
+
+                //起售中的套餐不能删除
+                throw new DeletionNotAllowedException(MessageConstant.SETMEAL_ON_SALE);
+            }
+        });
+
+        ids.forEach(setmealId -> {
+            //删除套餐表中的数据
+            setmealMapper.deleteById(setmealId);
+
+
+            //删除套餐菜品关系表中的数据
+            setmealDishMapper.deleteBySetmealId(setmealId);
+        });
     }
 }
