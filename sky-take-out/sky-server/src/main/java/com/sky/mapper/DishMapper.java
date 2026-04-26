@@ -79,4 +79,11 @@ public interface DishMapper {
      */
     @Select("select a.*from dish a left join setmeal_dish b on a.id = b.setmeal_id where b.setmeal_id = #{setmealId}")
     List<Dish> getBySetmealId(Long setmealId);
+
+
+    /**
+     * 批量更新起售停售状态
+     * @param dish
+     */
+    void startOrStop(Dish dish);
 }
