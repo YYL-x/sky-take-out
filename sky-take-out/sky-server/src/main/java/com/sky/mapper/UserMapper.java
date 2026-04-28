@@ -9,6 +9,8 @@ import org.apache.ibatis.annotations.Select;
 @Mapper
 public interface UserMapper {
 
+
+    // ... existing code ...
     /**
      * 根据openid查询用户
      * @param openid
@@ -17,10 +19,19 @@ public interface UserMapper {
     @Select("select * from user where openid = #{openid}")
     User getByOpenid(String openid);
 
-   /**
+    /**
+     * 根据id查询用户
+     * @param id
+     * @return
+     */
+    @Select("select * from user where id = #{id}")
+    User selectById(Long id);
+
+    /**
      * 插入数据
      * @param user
      */
 
     void insert(User user);
 }
+
