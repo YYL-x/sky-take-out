@@ -4,6 +4,8 @@
     <file url="file://$PROJECT_DIR$/sky-take-out/sky-server/src/main/java/com/sky/mapper/DishFlavorMapper.java" value="12412be9-e14a-4e48-8b41-055b561fa6ed" />
     <file url="file://$PROJECT_DIR$/sky-take-out/sky-server/src/main/java/com/sky/mapper/DishMapper.java" value="12412be9-e14a-4e48-8b41-055b561fa6ed" />
     <file url="file://$PROJECT_DIR$/sky-take-out/sky-server/src/main/java/com/sky/mapper/EmployeeMapper.java" value="12412be9-e14a-4e48-8b41-055b561fa6ed" />
+    <file url="file://$PROJECT_DIR$/sky-take-out/sky-server/src/main/java/com/sky/mapper/OrderDetailMapper.java" value="12412be9-e14a-4e48-8b41-055b561fa6ed" />
+    <file url="file://$PROJECT_DIR$/sky-take-out/sky-server/src/main/java/com/sky/mapper/OrderMapper.java" value="12412be9-e14a-4e48-8b41-055b561fa6ed" />
     <file url="file://$PROJECT_DIR$/sky-take-out/sky-server/src/main/java/com/sky/mapper/SetmealDishMapper.java" value="12412be9-e14a-4e48-8b41-055b561fa6ed" />
     <file url="file://$PROJECT_DIR$/sky-take-out/sky-server/src/main/java/com/sky/mapper/SetmealMapper.java" value="12412be9-e14a-4e48-8b41-055b561fa6ed" />
     <file url="file://$PROJECT_DIR$/sky-take-out/sky-server/src/main/java/com/sky/mapper/ShoppingCartMapper.java" value="12412be9-e14a-4e48-8b41-055b561fa6ed" />
