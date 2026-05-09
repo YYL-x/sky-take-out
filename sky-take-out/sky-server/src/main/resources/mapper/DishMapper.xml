@@ -58,6 +58,26 @@
 
         where id = #{id}
     </update>
+    <!-- ... existing code ... -->
+
+    <update id="startOrStop">
+        update dish
+        set status = #{status}
+        where category_id = #{categoryId}
+    </update>
+    <select id="countByMap" resultType="java.lang.Integer">
+        select count(id) from dish
+        <where>
+            <if test="status != null">
+                and status = #{status}
+            </if>
+            <if test="categoryId != null">
+                and category_id = #{categoryId}
+            </if>
+        </where>
+    </select>
+
+    <!-- ... existing code ... -->
 
 
     <select id="list" resultType="com.sky.entity.Dish">
